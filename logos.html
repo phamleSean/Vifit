@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Tối Giản Không Rối Nét — Vifit by Viettien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@1,400;1,500&family=Sacramento&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f213e;
+      --gold-light: #e5cc9b;
+      --travertine: #f7f4ee;
+      --white: #ffffff;
+      --border: #e6e0d4;
+      --text: #161d29;
+      --muted: #646c7a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--travertine);
+      color: var(--text);
+      padding: 40px 24px 80px;
+      line-height: 1.55;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .page-head { text-align: center; margin-bottom: 36px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #9c7b43; margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 500; color: var(--navy);
+    }
+    h1 em { font-style: italic; color: #9c7b43; }
+    .sub { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 680px; margin-inline: auto; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 33, 62, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-box {
+      min-height: 185px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #1a3158 0%, #0d1d36 100%);
+      user-select: none;
+    }
+
+    .stage-light {
+      padding: 18px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stage-light span.label { font-size: 11px; color: var(--muted); }
+
+    .card-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .opt-num {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #9c7b43; margin-bottom: 2px;
+    }
+    .opt-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .opt-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .pick-btn {
+      flex-shrink: 0; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--navy); background: transparent; color: var(--navy);
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .pick-btn:hover, .pick-btn.picked { background: var(--navy); color: var(--gold-light); }
+
+    .sub-gold {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 9px; font-weight: 500; letter-spacing: 0.44em;
+      text-transform: uppercase; color: rgba(229, 204, 155, 0.85);
+      margin-top: 10px; padding-left: 0.44em;
+    }
+
+    /* 1. Great Vibes Vi + Playfair Italic f + Great Vibes it (kéo sát f & it lại) */
+    .v1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 74px; color: var(--gold-light); line-height: 0.92;
+      display: inline-flex; align-items: baseline;
+    }
+    .v1 .f-clean {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 56px;
+      margin: 0 -5px 0 0;
+    }
+
+    /* 2. Great Vibes Vi + Capital F (ViFit) — nét F thẳng thanh lịch, 0% rối */
+    .v2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 74px; color: var(--gold-light); line-height: 0.92;
+      display: inline-flex; align-items: baseline;
+    }
+    .v2 .cap-f {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 58px;
+      margin: 0 1px 0 3px;
+    }
+
+    /* 3. Sacramento Monoline (1 font duy nhất, nét bút đều không hề rối) */
+    .v3 {
+      font-family: 'Sacramento', cursive;
+      font-size: 74px; color: var(--gold-light); line-height: 0.85;
+    }
+
+    /* 4. Cormorant Italic Clean (Nghiêng kiểu Cartier khắc mặt đồng hồ, cực sang & sạch) */
+    .v4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 62px;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      line-height: 0.95;
+    }
+
+    .sm { font-size: 38px; color: var(--navy); }
+    .sm .f-clean { font-size: 29px; margin: 0 -2.5px 0 0; }
+    .sm .cap-f { font-size: 30px; margin: 0 1px; }
+
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">CLEAN &amp; UNCLUTTERED • MATTE NAVY × GOLD</div>
+      <h1>4 Bản <em>không rối nét</em>, giữ nguyên chất Cartier</h1>
+      <p class="sub">Loại bỏ hoàn toàn các vòng xoắn rườm rà ở chữ <em>f</em> để tổng thể thoáng, sang và dễ đọc tuyệt đối.</p>
+      <div style="margin-top:16px;">
+        <button class="pick-btn" style="background:var(--navy); color:var(--gold-light);" onclick="exportBgPng()">
+          ↓ Tải Background Matte Navy (1920×1080 PNG)
+        </button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- 1 -->
+      <div class="card">
+        <div class="stage-box">
+          <div class="v1">Vi<span class="f-clean">f</span>it</div>
+          <div class="sub-gold">by viettien</div>
+        </div>
+        <div class="stage-light">
+          <span class="label">Header nền trắng</span>
+          <div style="text-align:right;">
+            <div class="v1 sm">Vi<span class="f-clean">f</span>it</div>
+            <div class="sub-gold" style="font-size:7px; color:#9c7b43; margin-top:2px;">by viettien</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="opt-num">Bản 01 • Đang chạy trên web chính</div>
+            <div class="opt-title">Great Vibes + chữ f Playfair (đã kéo sát)</div>
+            <div class="opt-desc">Đã kéo chữ <strong>f</strong> và <strong>it</strong> sát lại liền mạch hơn, kèm nút xuất file PNG nền trong suốt để bạn tự chỉnh thêm.</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+            <button class="pick-btn" onclick="exportPng('#0f213e', '#b08b52', 'vifit-logo-navy.png')">Tải PNG (Navy)</button>
+            <button class="pick-btn" onclick="exportPng('#e5cc9b', '#e5cc9b', 'vifit-logo-gold.png')">Tải PNG (Gold)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div class="stage-box">
+          <div class="v2">Vi<span class="cap-f">F</span>it</div>
+          <div class="sub-gold">by viettien</div>
+        </div>
+        <div class="stage-light">
+          <span class="label">Header nền trắng</span>
+          <div style="text-align:right;">
+            <div class="v2 sm">Vi<span class="cap-f">F</span>it</div>
+            <div class="sub-gold" style="font-size:7px; color:#9c7b43; margin-top:2px;">by viettien</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="opt-num">Bản 02</div>
+            <div class="opt-title">ViFit (Chữ F hoa nghiêng gọn)</div>
+            <div class="opt-desc">Dùng chữ <strong>F</strong> hoa nghiêng thanh thoát thay cho chữ <em>f</em> thường — vừa nhấn rõ chữ "Fit", vừa sạch nét.</div>
+          </div>
+          <button class="pick-btn" onclick="pick(this, 'Bản 02: ViFit')">Chọn bản 2</button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div class="stage-box">
+          <div class="v3">Vifit</div>
+          <div class="sub-gold">by viettien</div>
+        </div>
+        <div class="stage-light">
+          <span class="label">Header nền trắng</span>
+          <div style="text-align:right;">
+            <div class="v3 sm">Vifit</div>
+            <div class="sub-gold" style="font-size:7px; color:#9c7b43; margin-top:2px;">by viettien</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="opt-num">Bản 03 • 1 Font đồng nhất</div>
+            <div class="opt-title">Sacramento Monoline</div>
+            <div class="opt-desc">Nét bút đều mảnh, không bị nét to nét nhỏ rối mắt, nhìn rất thanh lịch và hiện đại.</div>
+          </div>
+          <button class="pick-btn" onclick="pick(this, 'Bản 03: Sacramento')">Chọn bản 3</button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div class="stage-box">
+          <div class="v4">Vifit</div>
+          <div class="sub-gold">by viettien</div>
+        </div>
+        <div class="stage-light">
+          <span class="label">Header nền trắng</span>
+          <div style="text-align:right;">
+            <div class="v4 sm" style="font-size:34px;">Vifit</div>
+            <div class="sub-gold" style="font-size:7px; color:#9c7b43; margin-top:2px;">by viettien</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="opt-num">Bản 04 • Sạch tuyệt đối</div>
+            <div class="opt-title">Cormorant Italic (Khắc đồng hồ)</div>
+            <div class="opt-desc">Đúng kiểu chữ nghiêng tinh xảo khắc trên mặt đồng hồ/trang sức — sang, thoáng, không bao giờ lỗi mốt.</div>
+          </div>
+          <button class="pick-btn" onclick="pick(this, 'Bản 04: Cormorant Italic')">Chọn bản 4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function pick(btn, name) {
+      document.querySelectorAll('.pick-btn').forEach(b => {
+        b.classList.remove('picked');
+        if (b.textContent.startsWith('✓')) b.textContent = 'Chọn';
+      });
+      btn.classList.add('picked');
+      btn.textContent = '✓ Đã chọn';
+      alert('Bạn đã chọn ' + name + '. Nhắn mình số bản để mình gắn lên trang chính nhé!');
+    }
+
+    async function exportPng(mainColor, subColor, filename) {
+      await document.fonts.ready;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1800;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Measure segments at high resolution
+      const fontGV = '400 320px "Great Vibes", cursive';
+      const fontPF = 'italic 500 242px "Playfair Display", serif';
+      const fontSub = '500 36px "Be Vietnam Pro", sans-serif';
+
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = fontGV;
+      const wVi = ctx.measureText('Vi').width;
+      const wIt = ctx.measureText('it').width;
+      ctx.font = fontPF;
+      const wF = ctx.measureText('f').width;
+
+      const kernF = -22; // pulls f and it close together cleanly
+      const totalW = wVi + wF + kernF + wIt;
+      let x = (canvas.width - totalW) / 2;
+      const y = 390;
+
+      ctx.fillStyle = mainColor;
+      ctx.font = fontGV;
+      ctx.fillText('Vi', x, y);
+      x += wVi;
+
+      ctx.font = fontPF;
+      ctx.fillText('f', x, y);
+      x += wF + kernF;
+
+      ctx.font = fontGV;
+      ctx.fillText('it', x, y);
+
+      // Sub-label "BY VIETTIEN"
+      ctx.font = fontSub;
+      ctx.fillStyle = subColor;
+      ctx.textAlign = 'center';
+      ctx.letterSpacing = '16px';
+      ctx.fillText('BY VIETTIEN', canvas.width / 2 + 8, 475);
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportBgPng() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1920;
+      canvas.height = 1080;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createRadialGradient(
+        1920 * 0.3, 1080 * 0.2, 40,
+        1920 * 0.3, 1080 * 0.2, 1650
+      );
+      grad.addColorStop(0, '#1a3158');
+      grad.addColorStop(0.6, '#112442');
+      grad.addColorStop(1, '#0d1d36');
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      const link = document.createElement('a');
+      link.download = 'vifit-bg-matte-navy-1920x1080.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

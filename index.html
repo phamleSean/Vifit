@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViFIT by Viettien — Vừa dáng nàng, vững vàng vị thế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- FLOATING MINIMAL HEADER (ZARA / THEORY STYLE) -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <nav class="main-nav">
+        <a href="#catalog">Bộ sưu tập</a>
+        <a href="#fit-id">FIT ID</a>
+        <a href="#imc-hub">Chiến dịch</a>
+        <a href="#ready-appointment">Đặt lịch đo</a>
+      </nav>
+
+      <a href="#top" class="brand-logo" aria-label="Vifit by Viettien">
+        <span class="brand-wordmark">Vi<span class="brand-wordmark-f">f</span>it</span>
+        <span class="brand-endorsement">by viettien</span>
+      </a>
+
+      <div class="header-actions">
+        <button id="headerFitIdBtn" class="header-link-btn" onclick="openFitIdModal('profile')">
+          <span id="headerFitIdText">FIT ID</span>
+        </button>
+        <button class="header-link-btn" onclick="openFitIdModal('club')">
+          <span>Career Club</span>
+        </button>
+        <button class="header-link-btn" onclick="openCartDrawer()">
+          <span>Giỏ hàng (<span id="cartCountBadge">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FIRST SCREEN: FULL-BLEED EDITORIAL HERO + PAYDAY BAR (EXACT 100VH) -->
+  <div id="top" class="first-screen">
+    <section class="hero">
+      <img src="images/hero-vifit.jpg" alt="ViFIT by Viettien — Vừa dáng nàng, vững vàng vị thế" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-minimal-bar">
+        <div class="hero-copy">
+          <div class="hero-kicker">VIFIT BY VIETTIEN · CHỈN CHU CHO MỌI BƯỚC TIẾN</div>
+          <h1>Vừa dáng nàng,<br /><em>vững vàng vị thế.</em></h1>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="hero-cta-link">Khám phá bộ sưu tập</a>
+            <button type="button" class="hero-cta-link hero-cta-gold" onclick="openMinigameModal()">Quay quà 08/03</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 PAYDAY BAR ("LƯƠNG VỀ TAY, FIT VỀ DÁNG") -->
+    <div class="payday-ribbon">
+      <div class="container payday-ribbon-inner">
+        <div class="payday-ribbon-text">
+          <span class="payday-tag">LƯƠNG VỀ TAY, FIT VỀ DÁNG</span>
+          <span>Ngày 5 &amp; 25: <strong>Giảm 25%</strong> thành viên FIT ID (mở sớm 12h) · <strong>15%</strong> khách mới · Miễn phí IFIT từ 550K</span>
+        </div>
+        <button type="button" id="paydayRibbonBtn" class="payday-ribbon-btn" onclick="togglePaydayVoucher()">
+          Áp dụng ưu đãi Payday
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOOKBOOK PRODUCT CATALOG (ALABASTER CANVAS) -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">VIFIT — CHUẨN TỪNG CHI TIẾT</div>
+          <h2 class="section-title">Chỉn chu cho <em>mọi bước tiến.</em></h2>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-cat="all" onclick="filterProducts('all')">Tất cả</button>
+          <button class="filter-pill" data-cat="shirt" onclick="filterProducts('shirt')">Sơ mi</button>
+          <button class="filter-pill" data-cat="trousers" onclick="filterProducts('trousers')">Quần tây</button>
+          <button class="filter-pill" data-cat="skirt" onclick="filterProducts('skirt')">Chân váy</button>
+          <button class="filter-pill" data-cat="blazer" onclick="filterProducts('blazer')">Blazer</button>
+          <button class="filter-pill" data-cat="blouse" onclick="filterProducts('blouse')">Blouse</button>
+          <button class="filter-pill" data-cat="combo" onclick="filterProducts('combo')">Combo &amp; Gift Card</button>
+        </div>
+
+        <button id="quickFitToggleBtn" class="fit-toggle-link" onclick="toggleDemoProfile()">
+          Bật FIT ID mẫu (Minh Anh)
+        </button>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- FIT ID & IFIT 24-48H (REPLACED SELF-GEN COPY WITH OFFICIAL PHASE 1 & 2 MESSAGES) -->
+  <section id="fit-id" class="section section-white">
+    <div class="container editorial-split">
+      <div class="editorial-img">
+        <img src="images/packaging-box.jpg" alt="Hộp Deep Navy ViFIT by Viettien" />
+      </div>
+      <div>
+        <div class="section-eyebrow">VIETTIEN FIT ID · IFIT 24–48H</div>
+        <h2 class="section-title">Không phải dáng nàng sai, <em>chỉ là chiếc áo chưa vừa.</em></h2>
+
+        <div class="simple-steps">
+          <div class="simple-step">
+            <span class="simple-step-num">01</span>
+            <div>
+              <h4>Đo miễn phí 15 phút &amp; Lưu FIT ID trên Zalo OA</h4>
+              <p>Đo số đo tại 15 Viettien House (TP.HCM &amp; Hà Nội) hoặc nhập trực tuyến; hệ thống tự động nhắc lịch "Cập nhật dáng nàng" miễn phí mỗi 6 tháng.</p>
+            </div>
+          </div>
+          <div class="simple-step">
+            <span class="simple-step-num">02</span>
+            <div>
+              <h4>Chuẩn từng chi tiết theo đúng vóc dáng Việt</h4>
+              <p>Tự động gợi ý size vừa vặn cùng thông số vai, eo, tay áo và lai quần riêng khi mua lại online mà không cần thử lại.</p>
+            </div>
+          </div>
+          <div class="simple-step">
+            <span class="simple-step-num">03</span>
+            <div>
+              <h4>Vi chỉnh IFIT tại Hub &amp; Giao hộp Deep Navy 24–48h</h4>
+              <p>Miễn phí vi chỉnh Hub 24–48h cho đơn từ 550.000đ. Đơn dưới 550.000đ áp dụng mức phí cố định 50.000đ nhận tại tiệm hoặc 70.000đ giao tận văn phòng.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="openFitIdModal('profile')">Kích hoạt FIT ID</button>
+          <button class="btn btn-outline" onclick="openFitIdModal('club')">Xem ViFIT Career Club</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMC CAMPAIGN HUB (PHASES 1–4 INTERACTIVE TOUCHPOINTS) -->
+  <section id="imc-hub" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">CHIẾN DỊCH &amp; ĐẶC QUYỀN VIFIT</div>
+          <h2 class="section-title">Cùng nàng <em>tiến bước</em></h2>
+        </div>
+      </div>
+
+      <div class="imc-grid">
+        <!-- Phase 1: Series "Vừa Vai" -->
+        <article class="imc-card">
+          <div class="imc-card-meta">PHASE 1 · DOCU-SERIES "VỪA VAI"</div>
+          <h3>Không phải dáng nàng sai, chỉ là chiếc áo chưa vừa</h3>
+          <p class="imc-quote">"Mỗi khi mặc đồ không vừa, sao phụ nữ luôn trách cơ thể mình trước khi trách chiếc áo?"</p>
+          <ul class="imc-ep-list">
+            <li><strong>Tập 1:</strong> Cùng một Size M (Thí nghiệm 3 vóc dáng nữ công sở)</li>
+            <li><strong>Tập 2:</strong> Vừa Vai (Nữ Team Lead &amp; định kiến khuôn mẫu)</li>
+            <li><strong>Tập 3:</strong> Buổi phỏng vấn sau Tết (Sơ mi Anti-Gape)</li>
+            <li><strong>Tập 4:</strong> Trước giờ gặp khách (Hộp Deep Navy giao Hub 24–48h)</li>
+          </ul>
+          <a href="#ready-appointment" class="imc-card-link">Đặt lịch đo 15 phút miễn phí →</a>
+        </article>
+
+        <!-- Phase 2: Minigame "Đo đúng dáng, quay đúng quà" -->
+        <article class="imc-card imc-card-highlight">
+          <div class="imc-card-meta">PHASE 2 · MINIGAME 08/03 (01/03 – 15/03)</div>
+          <h3>Đo đúng dáng, quay đúng quà</h3>
+          <p>Trải nghiệm dịch vụ đo FIT ID 15 phút và nhận lượt quay trúng thưởng ngay trên web:</p>
+          <ul class="imc-ep-list">
+            <li><strong>+1 lượt</strong> khi đặt lịch đo FIT ID</li>
+            <li><strong>+1 lượt</strong> khi hoàn tất hồ sơ FIT ID</li>
+            <li><strong>+1 lượt</strong> cho đơn hàng từ 550.000đ</li>
+          </ul>
+          <p class="imc-subnote">Giải thưởng: Voucher giảm 20%, miễn phí vi chỉnh IFIT, voucher 100K và 20 bộ trang phục ViFIT hoàn chỉnh.</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openMinigameModal()">
+            Tham gia quay thưởng (<span id="cardSpinCount">1</span> lượt)
+          </button>
+        </article>
+
+        <!-- Phase 4: Career Club & Referral & Gift Card -->
+        <article class="imc-card">
+          <div class="imc-card-meta">PHASE 4 · LOYALTY &amp; QUÀ TẶNG 20/10</div>
+          <h3>ViFIT Career Club &amp; Thẻ quà tặng "Vừa Dáng"</h3>
+          <p>Chương trình hội viên 3 hạng <strong>Tân Binh → Bước Tiến → Vững Vàng</strong> đồng hành cùng mọi cột mốc thăng tiến (#BuocTienCungVIFIT).</p>
+          <ul class="imc-ep-list">
+            <li><strong>Fit cùng bạn thân:</strong> Giới thiệu bạn mua từ 550.000đ, cả hai cùng nhận quà.</li>
+            <li><strong>Thẻ quà tặng "Vừa Dáng" (20/10):</strong> Mệnh giá 500K &amp; 1M (giảm 10% cho doanh nghiệp mua từ 10 thẻ).</li>
+          </ul>
+          <div class="imc-card-actions">
+            <button type="button" class="imc-card-link" onclick="openFitIdModal('club')">Mở thẻ Career Club →</button>
+            <button type="button" class="imc-card-link" onclick="openGiftCardModal()">Mua Gift Card 20/10 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- READY APPOINTMENT / FREE 15-MIN FIT ID BOOKING (MATTE NAVY × CHAMPAGNE GOLD) -->
+  <section id="ready-appointment" class="section section-navy">
+    <div class="container appointment-wrap">
+      <div>
+        <div class="section-eyebrow">ĐẶT LỊCH ĐO FIT ID MIỄN PHÍ · 15 VIETTIEN HOUSE</div>
+        <h2 class="section-title">Chỉn chu cho <em>mọi bước tiến.</em></h2>
+        <p style="font-size:14px; color:rgba(255,255,255,0.8); margin-top:12px;">
+          Đặt lịch đo FIT ID 15 phút miễn phí tại Viettien House. Lưu số đo trên Zalo OA để sẵn sàng cho từng cột mốc sự nghiệp, từ buổi phỏng vấn đầu năm đến ngày gặp khách hàng quan trọng.
+        </p>
+
+        <div class="milestone-chips" id="milestoneChips">
+          <button type="button" class="milestone-chip active" data-occasion="Phỏng vấn sau Tết" onclick="selectOccasion(this)">Phỏng vấn sau Tết</button>
+          <button type="button" class="milestone-chip" data-occasion="Trước giờ gặp khách" onclick="selectOccasion(this)">Trước giờ gặp khách</button>
+          <button type="button" class="milestone-chip" data-occasion="Thăng chức / Team Lead" onclick="selectOccasion(this)">Thăng chức / Team Lead</button>
+          <button type="button" class="milestone-chip" data-occasion="Đi làm mỗi ngày" onclick="selectOccasion(this)">Đi làm mỗi ngày</button>
+        </div>
+      </div>
+
+      <div class="appointment-card">
+        <form id="readyAppointmentForm" onsubmit="submitReadyAppointment(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="raName">Họ tên</label>
+              <input id="raName" type="text" class="form-control" placeholder="Nguyễn Minh Anh" required />
+            </div>
+            <div class="form-group">
+              <label for="raPhone">Số Zalo</label>
+              <input id="raPhone" type="tel" class="form-control" placeholder="090x xxx xxx" required />
+            </div>
+            <div class="form-group">
+              <label for="raStore">Chi nhánh Viettien House</label>
+              <select id="raStore" class="form-control" onchange="updateAppointmentStockPreview()">
+                <option value="Lê Lợi, Q.1 (TP.HCM)">Lê Lợi, Q.1 (TP.HCM)</option>
+                <option value="Hai Bà Trưng, Q.3 (TP.HCM)">Hai Bà Trưng, Q.3 (TP.HCM)</option>
+                <option value="Tràng Tiền (Hà Nội)">Tràng Tiền (Hà Nội)</option>
+                <option value="Nguyễn Chí Thanh (Hà Nội)">Nguyễn Chí Thanh (Hà Nội)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="raDate">Ngày hẹn đo</label>
+              <input id="raDate" type="date" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <label for="raOutfit">Trang phục muốn thử sẵn</label>
+              <select id="raOutfit" class="form-control" onchange="updateAppointmentStockPreview()">
+                <option value="Combo Sẵn Sàng Phỏng Vấn">Combo Sẵn Sàng Phỏng Vấn (Sơ mi Anti-Gape + Quần tây)</option>
+                <option value="Blazer Deep Navy + Quần Tây">Blazer Deep Navy + Quần Tây</option>
+                <option value="Sơ Mi Anti-Gape + Chân Váy Chữ A">Sơ Mi Anti-Gape + Chân Váy Chữ A</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="raStockText" class="stock-pill">✓ Miễn phí đo 15 phút tại Lê Lợi, Q.1 (+1 lượt quay Minigame 08/03).</div>
+          <button type="submit" class="btn btn-primary btn-block">Đặt lịch đo FIT ID miễn phí</button>
+        </form>
+
+        <div id="raConfirmationBox" style="display:none; margin-top:12px; padding:12px; background:var(--success-bg); font-size:13px;">
+          <strong style="color:var(--success);">✓ Đã xác nhận lịch đo 15 phút &amp; cộng +1 lượt quay!</strong>
+          <p id="raConfirmDetail" style="margin:4px 0 10px; color:var(--navy);"></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openFitIdModal('tracker')">Xem trên Zalo OA</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openMinigameModal()">Quay quà ngay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="font-family:'Great Vibes', cursive; font-size:30px; color:#e5cc9b; line-height:1;">
+        Vi<span style="font-family:'Playfair Display', serif; font-style:italic; font-size:22px; margin:0 -2px 0 0;">f</span>it <span style="font-family:var(--font-sans); font-size:8.5px; font-weight:500; color:rgba(229,204,155,0.85); letter-spacing:0.32em; text-transform:uppercase; margin-left:6px;">by viettien</span>
+      </div>
+      <div>Vừa dáng nàng, vững vàng vị thế · 15 Viettien House (TP.HCM &amp; Hà Nội)</div>
+      <div>© 2027 ViFIT by Viettien</div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="pdpModal" class="modal-backdrop" onclick="backdropClose(event, 'pdpModal')">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal('pdpModal')">&times;</button>
+      <div id="pdpContent" class="pdp-layout"></div>
+    </div>
+  </div>
+
+  <!-- ZALO OA FIT ID + CAREER CLUB MODAL -->
+  <div id="fitIdModal" class="modal-backdrop" onclick="backdropClose(event, 'fitIdModal')">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="closeModal('fitIdModal')">&times;</button>
+      <div class="zalo-header">
+        <div style="font-family:var(--font-display); font-size:20px; font-weight:500; letter-spacing:0.06em;">ViFIT · Zalo OA FIT ID</div>
+        <div class="zalo-tabs">
+          <button id="zaloTabProfile" class="zalo-tab active" onclick="switchZaloTab('profile')">Hồ sơ FIT ID</button>
+          <button id="zaloTabClub" class="zalo-tab" onclick="switchZaloTab('club')">Career Club</button>
+          <button id="zaloTabTracker" class="zalo-tab" onclick="switchZaloTab('tracker')">Đơn ZNS</button>
+        </div>
+      </div>
+      <div id="zaloModalBody" class="zalo-body"></div>
+    </div>
+  </div>
+
+  <!-- MINIGAME MODAL ("ĐO ĐÚNG DÁNG, QUAY ĐÚNG QUÀ") -->
+  <div id="minigameModal" class="modal-backdrop" onclick="backdropClose(event, 'minigameModal')">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="closeModal('minigameModal')">&times;</button>
+      <div class="zalo-header">
+        <div style="font-size:10px; letter-spacing:0.2em; color:var(--gold-light); text-transform:uppercase;">MINIGAME 08/03 · 01/03 – 15/03</div>
+        <div style="font-family:var(--font-display); font-size:22px; font-weight:500; margin-top:2px;">Đo đúng dáng, quay đúng quà</div>
+      </div>
+      <div id="minigameBody" class="zalo-body"></div>
+    </div>
+  </div>
+
+  <!-- GIFT CARD 20/10 MODAL ("VỪA DÁNG" GIFT CARD) -->
+  <div id="giftCardModal" class="modal-backdrop" onclick="backdropClose(event, 'giftCardModal')">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="closeModal('giftCardModal')">&times;</button>
+      <div class="zalo-header">
+        <div style="font-size:10px; letter-spacing:0.2em; color:var(--gold-light); text-transform:uppercase;">QUÀ TẶNG 20/10 · DOANH NGHIỆP &amp; CÁ NHÂN</div>
+        <div style="font-family:var(--font-display); font-size:22px; font-weight:500; margin-top:2px;">Thẻ quà tặng "Vừa Dáng"</div>
+      </div>
+      <div id="giftCardBody" class="zalo-body"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal-backdrop" onclick="backdropClose(event, 'checkoutModal')">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+      <div id="checkoutBody" style="padding:28px;"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="drawer-backdrop" onclick="backdropClose(event, 'cartDrawer')">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 style="font-family:var(--font-display); font-size:22px; font-weight:500;">Giỏ hàng (<span id="drawerCartCount">0</span>)</h3>
+        <button style="font-size:24px; color:var(--text-muted);" onclick="closeCartDrawer()">&times;</button>
+      </div>
+      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div id="cartFooterContainer" class="drawer-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
